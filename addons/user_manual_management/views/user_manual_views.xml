@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_user_manual_manual_form" model="ir.ui.view">
+        <field name="name">user.manual.manual.form</field>
+        <field name="model">user_manual.manual</field>
+        <field name="arch" type="xml">
+            <form string="Tài liệu Hướng dẫn">
+                <sheet>
+                    <field name="avatar" widget="image" class="oe_avatar" />
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only" />
+                        <h1>
+                            <field name="name" placeholder="e.g. Hướng dẫn tạo báo giá" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category_id" />
+                            <field name="attachment_id" />
+                            <field name="file_type_display" readonly="1" force_save="1" />
+                        </group>
+                        <group>
+                            <field name="version" />
+                            <field name="allowed_group_ids" widget="many2many_tags" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Giới thiệu chi tiết">
+                            <field name="description"
+                                placeholder="Mô tả mục đích, nội dung chính của tài liệu..." />
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter class="oe_chatter">
+                    <field name="message_follower_ids" />
+                    <field name="activity_ids" />
+                    <field name="message_ids" />
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_user_manual_manual_list" model="ir.ui.view">
+        <field name="name">user.manual.manual.list</field>
+        <field name="model">user_manual.manual</field>
+        <field name="arch" type="xml">
+            <list string="Tài liệu Hướng dẫn">
+                <field name="name" />
+                <field name="category_id" />
+                <field name="version" />
+                <field name="file_type_display" />
+                <field name="attachment_id" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_user_manual_manual_kanban" model="ir.ui.view">
+        <field name="name">user.manual.manual.kanban</field>
+        <field name="model">user_manual.manual</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="category_id">
+                <field name="name" />
+                <field name="avatar" />
+                <field name="version" />
+                <field name="attachment_id" />
+                <field name="description" />
+                <field name="file_type_display" />
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+
+                            <div class="o_kanban_image" style="height: 60px;">
+                                <img
+                                    t-att-src="kanban_image('user_manual.manual', 'avatar', record.id.raw_value)"
+                                    alt="Avatar"
+                                    style="width: 100%; height: 100%; object-fit: cover;" />
+                            </div>
+
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <field name="name" />
+                                </strong>
+
+
+                                <div class="row">
+                                    <div class="col-6">
+                                        <div t-if="record.version.value" class="text-muted">
+                                            <span>Phiên bản: <field name="version" /></span>
+                                        </div>
+                                        <div t-if="record.file_type_display.value"
+                                            class="text-muted">
+                                            <span>Loại file: <field name="file_type_display" /></span>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2 col-6 text-end">
+                                        <a t-if="record.attachment_id.raw_value"
+                                            t-attf-href="/web/content/#{record.attachment_id.raw_value}?download=true&amp;field=datas&amp;model=ir.attachment"
+                                            class="btn btn-sm btn-info"
+                                            title="Tải tài liệu">
+                                            <i class="fa fa-download" />Tải xuống</a>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div t-if="record.description.value">
+                                <span>Mô tả: </span>
+                                <div style="height: 150px; overflow-y: auto;">
+                                    <field name="description" style="white-space: pre-wrap; overflow-wrap: break-word;" />
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_user_manual_manual_user" model="ir.actions.act_window">
+        <field name="name">Tài liệu Hướng dẫn</field>
+        <field name="res_model">user_manual.manual</field>
+        <field name="view_mode">kanban</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có tài liệu hướng dẫn nào.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_user_manual_manual_admin" model="ir.actions.act_window">
+        <field name="name">Danh sách Tài liệu Hướng dẫn</field>
+        <field name="res_model">user_manual.manual</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có tài liệu hướng dẫn nào.
+            </p>
+            <p>
+                Hãy bắt đầu tạo tài liệu đầu tiên!
+            </p>
+        </field>
+    </record>
+
+
+</odoo>

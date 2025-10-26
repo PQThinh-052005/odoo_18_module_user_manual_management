@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem
+        id="menu_user_manual_root"
+        name="Tài liệu Hướng dẫn"
+        groups="user_manual_management.group_user_manual_manager"
+        action="action_user_manual_manual_admin"
+        sequence="100"/>
+
+    <menuitem
+        id="menu_user_manual_manual_item"
+        name="Danh sách Tài liệu"
+        parent="menu_user_manual_root"
+        groups="user_manual_management.group_user_manual_manager"
+        action="action_user_manual_manual_admin"
+        sequence="1"/>
+
+    <menuitem
+        id="menu_user_manual_category_item"
+        name="Loại Tài liệu"
+        parent="menu_user_manual_root"
+        groups="user_manual_management.group_user_manual_manager"
+        action="action_user_manual_category"
+        sequence="2"/>
+
+</odoo>

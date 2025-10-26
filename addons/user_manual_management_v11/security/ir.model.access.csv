@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_user_manual_management,user_manual_management,model_user_manual,group_management,1,1,1,1
+access_user_manual_user,user_manual_user,model_user_manual,base.group_user,1,0,0,0
+access_category_management,user_category_management,model_category,group_management,1,1,1,1
+access_version_management,user_version_management,model_version,group_management,1,1,1,1

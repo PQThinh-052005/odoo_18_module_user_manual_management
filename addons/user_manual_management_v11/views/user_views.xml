@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+        <record id="user_manual_view_kanban_user" model="ir.ui.view">
+        <field name="name">user.manual.view.kanban</field>
+        <field name="model">user_manual</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_user_manual o_kanban_ungrouped">
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click_edit oe_semantic_html_override">
+
+                            <div class="oe_kanban_card d-flex flex-column p-0">
+
+                                <div class="d-flex flex-grow-1 p-0 pb-0">
+
+                                    <div
+                                        class="o_kanban_image flex-shrink-0 w-33 d-flex justify-content-center"
+                                        style="width: 120px; height: 120px;">
+                                        <field name="avatar"
+                                            widget="image"
+                                            options="{'image_width': 200, 'image_height': 200, 'zoom': true}"
+                                        />
+                                    </div>
+
+                                    <div
+                                        class="o_kanban_details d-flex flex-column flex-grow-1 ps-3 pt-0">
+
+                                        <div class="o_kanban_record_top mb-0">
+                                            <div class="o_kanban_record_headings">
+                                                <strong class="oe_kanban_record_title">
+                                                    <field name="name" />
+                                                </strong>
+                                            </div>
+                                        </div>
+
+                                        <div class="o_kanban_tags_section">
+                                            <ul class="list-unstyled mb-1 text-muted small">
+                                                <li t-if="record.category_id.raw_value">
+                                                    <i class="fa fa-folder-open-o me-1" /> Loại: <field
+                                                        name="category_id" />
+                                                </li>
+                                                <li t-if="record.active_version_name.value">
+                                                    <i class="fa fa-tag me-1" /> Phiên bản: <field
+                                                        name="active_version_name" /> (<field
+                                                        name="file_type" />) </li>
+                                            </ul>
+                                        </div>
+
+                                        <div class="">
+                                            <div t-if="record.active_attachment_datas.value" class="text-start">
+                                                <field name="active_attachment_name" invisible="1"/>
+                                                <field name="active_attachment_datas"
+                                                    widget="binary"
+                                                    filename="active_attachment_name"
+                                                    string="Tải xuống tài liệu"
+                                                    style="max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
+                                                    class="oe_link btn btn-sm btn-outline-primary" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div t-if="record.description.value" class="p-3 pt-2 border-top mt-2">
+                                    <strong>Mô tả:</strong>
+                                    <div style="max-height: 100px; overflow-y: auto;">
+                                        <field name="description"
+                                            widget="text"
+                                            class="text-muted small"
+                                            style="white-space: pre-wrap; overflow-wrap: break-word;" />
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_user_manual_user" model="ir.actions.act_window">
+        <field name="name">Tài liệu</field>
+        <field name="res_model">user_manual</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="user_manual_view_kanban_user"/>
+        <field name="target">new</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có tài liệu hướng dẫn nào.
+            </p>
+            <p>
+                Hãy bắt đầu tạo tài liệu đầu tiên!
+            </p>
+        </field>
+    </record>
+
+</odoo>

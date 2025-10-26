@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_user_manual_root" 
+              name="Quản lý Tài liệu" 
+              groups="group_management"
+              sequence="1"/>
+
+    <menuitem id="menu_user_manual_main" 
+              name="Tài liệu Hướng dẫn" 
+              parent="menu_user_manual_root" 
+              groups="group_management"
+              action="action_user_manual_management"/>
+    
+    <menuitem id="menu_user_manual_config" 
+              name="Cấu hình" 
+              parent="menu_user_manual_root" 
+              groups="group_management"
+              sequence="10"/>
+    
+    <menuitem id="menu_user_manual_category" 
+              name="Loại Tài liệu" 
+              parent="menu_user_manual_config" 
+              groups="group_management"
+              action="action_category_management"/>
+
+</odoo>

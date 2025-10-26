@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_user_manual_manual_manager,user.manual.manual manager access,model_user_manual_manual,group_user_manual_manager,1,1,1,1
+access_user_manual_category_manager,user.manual.category manager access,model_user_manual_category,group_user_manual_manager,1,1,1,1
+
+access_user_manual_manual_user,user.manual.manual user access,model_user_manual_manual,base.group_user,1,0,0,0
+access_user_manual_category_user,user.manual.category user access,model_user_manual_category,base.group_user,1,0,0,0
+
+access_ir_attachment_user,ir.attachment user access,base.model_ir_attachment,base.group_user,1,0,0,0
