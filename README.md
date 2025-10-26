@@ -1,0 +1,1 @@
+# odoo_18_module_user_manual_management
